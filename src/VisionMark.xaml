@@ -1,0 +1,22 @@
+<Canvas xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="256" Height="256">
+  <Rectangle Width="256" Height="256" RadiusX="60" RadiusY="60">
+    <Rectangle.Fill>
+      <LinearGradientBrush StartPoint="0.12,0" EndPoint="0.85,1">
+        <GradientStop Color="#139DFA" Offset="0"/>
+        <GradientStop Color="#3054E2" Offset="0.49"/>
+        <GradientStop Color="#612FCE" Offset="1"/>
+      </LinearGradientBrush>
+    </Rectangle.Fill>
+  </Rectangle>
+  <Path Data="M0,159 Q120,239 256,69 L256,196 Q256,256 196,256 L60,256 Q0,256 0,196Z">
+    <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.5"><GradientStop Offset="0" Color="#002D39C6"/><GradientStop Offset="1" Color="#728D45FA"/></LinearGradientBrush></Path.Fill>
+  </Path>
+  <Path Stroke="#AAFAFF" StrokeThickness="14" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+        Data="M77 45 L60 45 Q41 45 41 64 L41 81 M179 45 L196 45 Q215 45 215 64 L215 81 M41 175 L41 192 Q41 211 60 211 L77 211 M215 175 L215 192 Q215 211 196 211 L179 211"/>
+  <Path Fill="#290B1B6C" Data="M86 65 H150 L186 101 V187 Q186 201 172 201 H86 Q72 201 72 187 V79 Q72 65 86 65Z"/>
+  <Path Fill="#FFFFFF" Data="M84 58 H140 V90 Q140 103 153 103 H184 V184 Q184 198 170 198 H84 Q70 198 70 184 V72 Q70 58 84 58Z"/>
+  <Path Fill="#FFCF5D" Data="M148 58 L184 95 H155 Q148 95 148 88Z"/>
+  <Rectangle Canvas.Left="90" Canvas.Top="88" Width="34" Height="14" RadiusX="7" RadiusY="7" Fill="#5A45D9"/>
+  <Rectangle Canvas.Left="90" Canvas.Top="121" Width="74" Height="14" RadiusX="7" RadiusY="7" Fill="#345CEA"/>
+  <Rectangle Canvas.Left="90" Canvas.Top="154" Width="52" Height="14" RadiusX="7" RadiusY="7" Fill="#345CEA"/>
+</Canvas>

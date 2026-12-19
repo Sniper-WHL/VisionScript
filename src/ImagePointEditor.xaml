@@ -1,0 +1,65 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="选择点击位置  |  VisionScript" Width="810" Height="598" MinWidth="685" MinHeight="355"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="#F4F7FD"
+        FontFamily="SimSun, 宋体" FontSize="14" Foreground="#192B50"
+        TextOptions.TextFormattingMode="Display">
+  <Border Padding="20,16" Background="#F4F7FD">
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,12">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Height="32" VerticalAlignment="Center">
+        <Button x:Name="Fit" Content="完整图片" Background="#E4ECFF" Foreground="#314EC2" Padding="10,3"/>
+        <Button x:Name="Actual" Content="原始大小" Margin="6,0,10,0" Padding="10,3"/>
+        <Button x:Name="Minus" Content="−" Width="32" Padding="0" FontSize="17" ToolTip="缩小"/>
+        <TextBlock x:Name="Percent" VerticalAlignment="Center" Width="64" TextAlignment="Center"/>
+        <Button x:Name="Plus" Content="+" Width="32" Padding="0" FontSize="17" ToolTip="放大"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock x:Name="Heading" Foreground="#243F77" FontSize="19" FontWeight="Bold"/>
+        <TextBlock x:Name="Size" Margin="0,4,0,0" Foreground="#536488" FontSize="13"/>
+      </StackPanel>
+    </DockPanel>
+    <Border Grid.Row="1" CornerRadius="8" Background="#E1E8F8" BorderBrush="#D2DCF0" BorderThickness="1" Padding="6">
+      <ScrollViewer x:Name="Viewport" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center" CanContentScroll="False" Focusable="False">
+        <Grid x:Name="Zoom" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#BDC9E7" Cursor="Cross">
+          <Image x:Name="Picture" Stretch="Fill" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+          <Canvas IsHitTestVisible="False">
+            <Grid x:Name="Mark" Width="34" Height="34">
+              <Ellipse Margin="6" Stroke="White" StrokeThickness="4"/>
+              <Ellipse Margin="6" Stroke="#E7481B" StrokeThickness="2"/>
+              <Path Data="M0,17 L11,17 M23,17 L34,17 M17,0 L17,11 M17,23 L17,34" Stroke="White" StrokeThickness="3"/>
+              <Path Data="M0,17 L11,17 M23,17 L34,17 M17,0 L17,11 M17,23 L17,34" Stroke="#C4330B" StrokeThickness="1"/>
+              <Ellipse Width="6" Height="6" Fill="#FF4A12" Stroke="White" StrokeThickness="1"/>
+            </Grid>
+          </Canvas>
+        </Grid>
+      </ScrollViewer>
+    </Border>
+    <DockPanel Grid.Row="2" Margin="0,13,0,14" Height="32">
+      <Button x:Name="Center" DockPanel.Dock="Right" Content="恢复中心" Background="#FFF0DB" Foreground="#914907" BorderBrush="#F2DAB8" Padding="10,4"/>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="X" Foreground="#2D56CC" FontWeight="Bold" VerticalAlignment="Center"/>
+        <TextBox x:Name="PosX" Width="76" Margin="7,0,14,0" BorderBrush="#CBD6EE" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.Name="图内 X 坐标"/>
+        <TextBlock Text="Y" Foreground="#6C43CA" FontWeight="Bold" VerticalAlignment="Center"/>
+        <TextBox x:Name="PosY" Width="76" Margin="7,0,22,0" BorderBrush="#CBD6EE" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" AutomationProperties.Name="图内 Y 坐标"/>
+        <TextBlock Text="微调 1 像素" VerticalAlignment="Center" Foreground="#536684" Margin="0,0,8,0"/>
+        <Button x:Name="Left" Content="←" Width="34" Padding="0"/>
+        <Button x:Name="Right" Content="→" Width="34" Padding="0" Margin="4,0,0,0"/>
+        <Button x:Name="Up" Content="↑" Width="34" Padding="0" Margin="4,0,0,0"/>
+        <Button x:Name="Down" Content="↓" Width="34" Padding="0" Margin="4,0,0,0"/>
+      </StackPanel>
+    </DockPanel>
+    <DockPanel Grid.Row="3">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Height="35">
+        <Button IsCancel="True" Content="取消" Margin="8,0"/>
+        <Button x:Name="UsePoint" Content="使用此点" Background="#375ADD" BorderBrush="#375ADD" Foreground="White" IsDefault="True"/>
+      </StackPanel>
+      <TextBlock x:Name="Hint" Foreground="#39537C" TextWrapping="Wrap" VerticalAlignment="Center"/>
+    </DockPanel>
+  </Grid>
+  </Border>
+</Window>

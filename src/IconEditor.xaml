@@ -1,0 +1,176 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="编排步骤  |  VisionScript" Width="1090" MinWidth="1010" Height="578" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="#F4F7FD"
+        FontFamily="SimSun, 宋体" FontSize="14" Foreground="#192B50"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Row" Background="White" BorderBrush="#E6EBF7" BorderThickness="0,0,0,1"><ContentPresenter/></Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="#F0F5FF"/></Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Row" Property="Background" Value="#F0F5FF"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+  <Grid x:Name="Editor" Margin="20,17">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button x:Name="Select" Content="＋ 框选图片" Background="#375ADD" Foreground="White" BorderBrush="#375ADD"/>
+        <Button x:Name="Import" Content="导入图片" Margin="8,0,0,0" Background="#E3F8F6" BorderBrush="#C0EAE4" Foreground="#057772" ToolTip="可多选，每张图宽高各 8 至 4096 像素"/>
+        <Button x:Name="AddDecision" Content="＋ 图片判断" Margin="8,0,0,0" Background="#F0E9FF" Foreground="#673AB5" BorderBrush="#DAC9FA" ToolTip="只判断图片是否出现，分别选择两种结果的去向"/>
+        <Button x:Name="AddKey" Content="＋ 添加按键" Margin="8,0,0,0" Background="#FFF2DD" Foreground="#945500" BorderBrush="#F4D7A2"/>
+      </StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="编排步骤" Foreground="#263F7B" FontWeight="Bold" FontSize="21" VerticalAlignment="Center"/>
+        <Border CornerRadius="10" Background="#E1E8FF" Padding="10,4" Margin="12,0,0,0" VerticalAlignment="Center"><TextBlock x:Name="Total" Foreground="#3158C4" FontSize="13" FontWeight="Bold"/></Border>
+      </StackPanel>
+    </DockPanel>
+    <TextBlock Grid.Row="1" Text="点图片旁的「区域与测试」限定查找范围、预览匹配效果。点「规则」设置超时、跳转和点击验证。" TextWrapping="Wrap" Margin="0,8,0,14" Foreground="#536684"/>
+    <Border Grid.Row="2" Background="White" CornerRadius="9" BorderBrush="#D7E1F2" BorderThickness="1">
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#E5EDFF" CornerRadius="8,8,0,0">
+          <Grid Height="38" Margin="10,0,27,0" TextBlock.FontWeight="Bold" TextBlock.Foreground="#304B80">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="43"/><ColumnDefinition Width="*"/><ColumnDefinition Width="78"/><ColumnDefinition Width="104"/>
+              <ColumnDefinition Width="148"/><ColumnDefinition Width="94"/><ColumnDefinition Width="94"/><ColumnDefinition Width="220"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Center" Text="序号"/>
+            <TextBlock Grid.Column="1" VerticalAlignment="Center" Text="图片或按键"/>
+            <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Center" Text="相似度"/>
+            <TextBlock Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Center" Text="未找到时"/>
+            <TextBlock Grid.Column="4" VerticalAlignment="Center" HorizontalAlignment="Center" Text="点击位置 / 按住时长"/>
+            <TextBlock Grid.Column="5" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#955300" Text="点击前等待" ToolTip="找到图片后、点击之前的等待时间（毫秒）"/>
+            <TextBlock Grid.Column="6" VerticalAlignment="Center" HorizontalAlignment="Center" Foreground="#955300" Text="执行后等待" ToolTip="本步完成后的等待时间（毫秒）"/>
+            <TextBlock Grid.Column="7" VerticalAlignment="Center" HorizontalAlignment="Center" Text="规则与操作"/>
+          </Grid>
+        </Border>
+        <Grid>
+          <ListBox x:Name="Steps" BorderThickness="0" Margin="0,0,0,4" Padding="0" AutomationProperties.Name="执行顺序"
+                   ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                <Grid Height="63" Margin="10,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="43"/><ColumnDefinition Width="*"/><ColumnDefinition Width="78"/><ColumnDefinition Width="104"/>
+                    <ColumnDefinition Width="148"/><ColumnDefinition Width="94"/><ColumnDefinition Width="94"/><ColumnDefinition Width="220"/>
+                  </Grid.ColumnDefinitions>
+                  <Border x:Name="NumberChip" Background="#E8EFFF" Height="27" Width="28" CornerRadius="8" HorizontalAlignment="Left"><TextBlock x:Name="NumberText" Text="{Binding Number}" Foreground="#3153CD" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/></Border>
+                  <StackPanel x:Name="Picture" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="Thumb" Tag="Point" Background="#E8EFFF" Width="47" Height="45" Padding="3" ToolTip="在原图中选取点击位置">
+                      <Image Source="{Binding Thumbnail}" Width="39" Height="37" Stretch="Uniform"/>
+                    </Button>
+                    <StackPanel VerticalAlignment="Center" Margin="6,0,0,0">
+                      <TextBlock x:Name="Size" HorizontalAlignment="Center" Text="{Binding Size}" Foreground="#526684" FontSize="12"/>
+                      <Button Tag="Region" Content="区域与测试" Padding="5,4" Margin="0,4,0,0" FontSize="13" Foreground="#047267"
+                              BorderBrush="#B7E7E0" Background="#EAFBF8" ToolTip="框选识图范围，测试本图或验证图，不点击、不按键"/>
+                    </StackPanel>
+                  </StackPanel>
+                  <ComboBox x:Name="KeySelect" Grid.Column="1" ItemsSource="{Binding Choices}" SelectedValuePath="Code"
+                            DisplayMemberPath="Label" SelectedValue="{Binding Code, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            Visibility="Collapsed" Height="30" VerticalContentAlignment="Center" Padding="6,1" AutomationProperties.Name="选择按键"/>
+                  <StackPanel x:Name="Score" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBox Margin="5,0" Height="32" Text="{Binding Similarity, UpdateSourceTrigger=PropertyChanged}" Width="49" AutomationProperties.Name="相似度" ToolTip="相似度可填 85 至 100 的整数"/>
+                    <TextBlock Text="%" VerticalAlignment="Center" Foreground="#526684"/>
+                  </StackPanel>
+                  <ComboBox x:Name="MissingAction" Grid.Column="3" Margin="5,0" Height="30" VerticalContentAlignment="Center" Padding="6,1"
+                            SelectedIndex="{Binding MissingAction, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                            AutomationProperties.Name="未找到图标时" ToolTip="等待出现不限时。限时等待默认 5 秒，点「规则」修改超时和去向。">
+                    <ComboBoxItem Content="等待出现"/>
+                    <ComboBoxItem Content="直接跳过"/>
+                    <ComboBoxItem Content="限时等待"/>
+                  </ComboBox>
+                  <CheckBox x:Name="RequiresMatch" Grid.Column="2" Grid.ColumnSpan="2" Content="{Binding MatchText}" FontSize="13"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" VerticalContentAlignment="Center" Visibility="Collapsed"
+                            IsChecked="{Binding RequiresMatch, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                  <Button x:Name="PointButton" Grid.Column="4" Tag="Point" Margin="5,0" Height="31" Padding="3,1" Foreground="#375ADD"
+                          Background="#EAF2FF" BorderBrush="#C4D7FF" Content="{Binding ClickText}" ToolTip="从图片左上角 (0, 0) 计算。点击打开大图并选择像素。"/>
+                  <Button x:Name="Branch" Tag="Flow" Grid.Column="3" Grid.ColumnSpan="3" Visibility="Collapsed" Margin="4,0"
+                          Height="32" Background="#F1EAFF" Foreground="#653AB5" BorderBrush="#DFCFFA" Padding="3,2" Content="{Binding BranchText}"/>
+                  <StackPanel x:Name="Hold" Grid.Column="4" Visibility="Collapsed" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBox Margin="5,0" Height="32" Width="94" Text="{Binding Hold, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="按住时长"/>
+                    <TextBlock Text="毫秒" VerticalAlignment="Center" Foreground="#526684"/>
+                  </StackPanel>
+                  <TextBox Margin="5,0" Height="32" x:Name="BeforeClick" Grid.Column="5" Text="{Binding BeforeClick, UpdateSourceTrigger=PropertyChanged}"
+                           AutomationProperties.Name="点击前等待毫秒" ToolTip="找到图片后等待的毫秒数。默认 500，填 0 立即点击。"/>
+                  <TextBlock x:Name="NoClick" Grid.Column="5" Visibility="Collapsed" Text="—" Foreground="#8091AF" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <TextBox Margin="5,0" Height="32" x:Name="Wait" Grid.Column="6" Text="{Binding Wait, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="执行后等待毫秒"/>
+                  <StackPanel Grid.Column="7" Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0,0,0">
+                    <Button Tag="Flow" Content="规则" Width="45" Padding="4,5" Margin="0,0,4,0" Background="#E9EBFF" Foreground="#5253B1" ToolTip="设置点击验证、重试和跳转"/>
+                    <Button Tag="Up" Content="↑" Width="27" Padding="1,5" Margin="0,0,4,0" ToolTip="上移" AutomationProperties.Name="上移"/>
+                    <Button Tag="Down" Content="↓" Width="27" Padding="1,5" Margin="0,0,4,0" ToolTip="下移" AutomationProperties.Name="下移"/>
+                    <Button Tag="Copy" x:Name="Copy" Content="复制" Width="43" Padding="4,5" Margin="0,0,4,0"/>
+                    <Button Tag="Remove" Background="#FFF1F3" BorderBrush="#FFDFE6" x:Name="Remove" Content="删除" Foreground="#BB3C58" Width="43" Padding="4,5"/>
+                  </StackPanel>
+                </Grid>
+                <TextBlock x:Name="AreaText" Text="{Binding AreaText}" Margin="53,0,12,8" FontSize="13" Foreground="#057568" TextWrapping="Wrap"/>
+                <TextBlock x:Name="FlowSummary" Text="{Binding FlowSummary}" Margin="53,-1,12,10" FontSize="13" Foreground="#4558AA" TextWrapping="Wrap"/>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                  <DataTrigger Binding="{Binding AreaText}" Value="">
+                    <Setter TargetName="AreaText" Property="Visibility" Value="Collapsed"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding FlowSummary}" Value="">
+                    <Setter TargetName="FlowSummary" Property="Visibility" Value="Collapsed"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsDecision}" Value="True">
+                    <Setter TargetName="NumberChip" Property="Background" Value="#F0E9FF"/>
+                    <Setter TargetName="NumberText" Property="Foreground" Value="#693FC2"/>
+                    <Setter TargetName="Thumb" Property="ToolTip" Value="更换判断图片或设置跳转"/>
+                    <Setter TargetName="Size" Property="Text" Value="图片判断"/>
+                    <Setter TargetName="Size" Property="Foreground" Value="#653AB5"/>
+                    <Setter TargetName="Size" Property="FontWeight" Value="Bold"/>
+                    <Setter TargetName="Size" Property="FontSize" Value="13"/>
+                    <Setter TargetName="MissingAction" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="PointButton" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="BeforeClick" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Branch" Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding IsKey}" Value="True">
+                    <Setter TargetName="NumberChip" Property="Background" Value="#FFF0D6"/>
+                    <Setter TargetName="NumberText" Property="Foreground" Value="#A55A00"/>
+                    <Setter TargetName="Picture" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="Score" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="MissingAction" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="PointButton" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="BeforeClick" Property="Visibility" Value="Collapsed"/>
+                    <Setter TargetName="NoClick" Property="Visibility" Value="Visible"/>
+                    <Setter TargetName="KeySelect" Property="Visibility" Value="Visible"/>
+                    <Setter TargetName="Hold" Property="Visibility" Value="Visible"/>
+                    <Setter TargetName="RequiresMatch" Property="Visibility" Value="Visible"/>
+                  </DataTrigger>
+                </DataTemplate.Triggers>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+            <TextBlock Text="添加第一个步骤" Foreground="#254DBB" FontWeight="Bold" FontSize="19" HorizontalAlignment="Center"/>
+            <TextBlock Text="框选或导入图片，也可以先添加按键。图片宽、高各为 8 至 4096 像素。" Margin="0,7,0,0" Foreground="#526684"/>
+          </StackPanel>
+        </Grid>
+      </DockPanel>
+    </Border>
+    <TextBlock Grid.Row="3" Margin="0,12,0,14" Foreground="#536684" TextWrapping="Wrap" Text="时间单位为毫秒。找到图片后默认等 500 毫秒再点击，填 0 立即点击。启用验证后，执行后等待从验证通过时开始。"/>
+    <DockPanel Grid.Row="4">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Height="35">
+        <Button IsCancel="True" Content="取消" Margin="8,0"/>
+        <Button x:Name="Apply" IsDefault="True" Content="应用设置" Background="#375ADD" Foreground="White" BorderBrush="#375ADD"/>
+      </StackPanel>
+      <TextBlock x:Name="Hint" VerticalAlignment="Center" TextWrapping="Wrap"/>
+    </DockPanel>
+  </Grid>
+  </Grid>
+</Window>
