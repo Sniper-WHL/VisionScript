@@ -1,0 +1,17 @@
+# Local recordings, image templates and logs
+/脚本/
+/图片素材/
+*.log
+/日志/
+
+# Build products, packages and local IDE state
+*.exe
+*.pdb
+*.zip
+*.user
+*.suo
+.vs/
+bin/
+obj/
+Thumbs.db
+Desktop.ini
